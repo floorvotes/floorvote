@@ -26,7 +26,7 @@ source; **local fork** = anvil fork of Robinhood Chain on this machine; **demo**
 | Minutes verify in the browser and CLI | verify, CLI | `lib/ballot.mjs verifyMinutes`, `test/cli.test.mjs`; CLI output on the page captured from a real local run | demo |
 | Demo minutes: block 110, for 2,100 / against 2,625 / abstain 4,200, turnout 14.52% | story canvas minutes sheet (labelled DEMO), "closing block 110 (demo)", CLI block | produced by `lib/demo-cycle.mjs`, labelled DEMO everywhere | demo |
 | "No gas, never a transaction" | hero, FAQ | the site only calls `eth_signTypedData_v4`, `eth_requestAccounts`, `eth_chainId`, `wallet_switchEthereumChain`/`wallet_addEthereumChain`; see `web-src/js/wallet.js` | real (code) |
-| Floorvote token | FAQ | "Not yet. Its role is planned and not decided." brand.json launched: false, no ticker, no CA, no buy button | planned |
+| Floorvote token | FAQ | "Yes, launched on Pons. Its role is planned and not decided." CA in the top strip and README | live; role planned |
 | Not audited | hero line, footer, docs, README | true | real |
 | Gold bead from the punched card | home, punch section | a browser-only preview: the caption says "preview bead, kept in this browser, never counted"; nothing is signed or sent (`web-src/js/page-home.js`); the real-ballot count next to it is read live from `/api/motions` | demo |
 | Hero and story artwork (herald, seal, mosaic sky) | hero, story, footer | our own generated layers in `assets-src/`, cut by `scripts/cutout.py`; no real person, company mark or religious symbol | real (own asset) |

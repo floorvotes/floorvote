@@ -4,7 +4,7 @@
 |---|---|
 | Website | https://floorvote.xyz |
 | X | [@floorvotes](https://x.com/floorvotes) |
-| Contract address | Not launched yet. It will be posted here, on the website and on X. |
+| Contract address ($FVOTE, Robinhood Chain) | [`0xF6A83B3012B1b5724605b9765461e9745F0Aeb09`](https://ponsfamily.com/launchpad/0xF6A83B3012B1b5724605b9765461e9745F0Aeb09) |
 
 Stock tokens give you the price but not the vote. Floorvote lets holders run their own meeting: connect a wallet, sign a
 ballot, and the result is counted by how many tokens each wallet really holds at one closing block on Robinhood Chain.
