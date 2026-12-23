@@ -1,0 +1,211 @@
+<!--meta {"title":"Floorvote: you own the price, not the vote","desc":"Stock tokens track a share but carry no vote. Holders hold their own meeting: sign a ballot, and it is counted by the tokens each wallet holds at one closing block.","path":"/","js":"home"}-->
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="night" aria-hidden="true">
+    <picture><source media="(max-width: 720px)" srcset="/assets/hero/sky-m.webp"><img src="/assets/hero/sky.webp" width="2000" height="1129" alt="" fetchpriority="high"></picture>
+    <canvas class="glint" id="glint"></canvas>
+  </div>
+  <div class="disc"><picture><source media="(max-width: 720px)" srcset="/assets/hero/disc-m.webp"><img src="/assets/hero/disc.webp" width="960" height="960" alt="The meeting's gold seal: a ring of raised hands around a rosette, folded ballots in the band outside it"></picture></div>
+  <p class="wm" aria-hidden="true" data-w="FLOORVOTE"><span>FLOORVOTE</span></p>
+  <div class="herald">
+    <picture><source media="(max-width: 720px)" srcset="/assets/hero/herald-m.webp"><img src="/assets/hero/herald-body.webp" width="1400" height="1055" alt="A ginger cat herald in a blue cloak sounds a long brass horn to call the holders' meeting"></picture>
+    <picture><source media="(max-width: 720px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="tips" src="/assets/hero/herald-tips.webp" width="1400" height="1055" alt=""></picture>
+  </div>
+  <p class="tags" aria-hidden="true"><span class="v">Holder meeting</span><span>Floorvote</span></p>
+  <p class="corner mono">Non-binding.<br>A signature, never a transaction.<br>Code not audited.</p>
+  <div class="head"><h1 id="h1">You own the price. <em>Not the vote.</em></h1></div>
+  <div class="note">
+    <p>Stock tokens track a share but carry no vote. So holders hold their own meeting: sign a ballot with your wallet, and it counts by the tokens you hold at one closing block.</p>
+    <div class="acts"><a class="btn" href="/motions">See the open motions</a><a class="tlink" href="#punch">Mark a card</a></div>
+    <p class="honest mono monly">Non-binding / a signature, never a transaction / code not audited</p>
+  </div>
+</section>
+
+<section class="punch" id="punch" aria-labelledby="punch-h">
+  <div class="wrap">
+    <div>
+      <h2 id="punch-h" class="rv">Mark the card. It joins the sky.</h2>
+      <p class="rv">Punch FOR or AGAINST. The disc you punch out flies up and sets as one more gold bead in the mosaic, the way a signed ballot becomes one more counted wallet.</p>
+      <p class="small rv">This card is a preview and stays in your browser. A real ballot is signed by your wallet on a motion page, and only real ballots are counted.</p>
+      <div class="readout mono" id="readout" aria-live="polite">
+        <span class="lbl">The card</span>
+        <b id="ro-state">Unmarked</b>
+        <span id="ro-note">Click a circle on the card, or tab to it and press Enter.</span>
+      </div>
+    </div>
+    <div class="pcard" id="punchcard">
+      <p class="pc-h"><span>Proxy card</span><span>Holder meeting</span></p>
+      <p class="pc-t">Separate the roles of Board Chair and CEO at Microsoft</p>
+      <button type="button" data-mark="for"><i></i>For</button>
+      <button type="button" data-mark="against"><i></i>Against</button>
+      <p class="pc-r"><b>The company's own result, 8 Dec 2026</b>Not approved: 22.68% of votes cast were for (<a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm" rel="noopener">8-K</a>).</p>
+      <p class="pc-s">Signed<i></i></p>
+      <p class="pc-f">MSFT / closes 15 Jan 2027 00:00 UTC / chain 4663. Preview card: nothing is signed or sent.</p>
+    </div>
+    <figure class="beads" id="beads">
+      <div class="pic" aria-hidden="true"><span class="sock" id="sock"></span></div>
+      <figcaption id="beads-cap"><b>Demo bead.</b> An empty socket waits for your mark. Real ballots so far: <span id="b-real">reading</span>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec gap" aria-labelledby="gap-h">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2 id="gap-h" class="rv">The token follows the share. The ballot stays behind.</h2>
+      </div>
+      <div class="rv">
+        <p class="quote">"Stock Tokens are tokenized debt securities issued by Robinhood Assets (Jersey) Limited. They provide economic exposure to underlying securities but <mark>do not grant investors any legal or beneficial rights in, or against the issuer of, those underlying securities.</mark>"</p>
+        <p class="src">Robinhood, <a href="https://robinhood.com/rhj/stocktokens/" rel="noopener">Invest with Stock Tokens</a>; the same sentence is in the <a href="https://docs.robinhood.com/chain/stock-tokens/" rel="noopener">Robinhood Chain docs</a>.</p>
+        <p>On 8 December 2026 Microsoft shareholders voted on a proposal to split the Chair and CEO roles. On 3 December Tesla's voted on executive pay. Costco's vote on 21 January 2027. Holders of the matching stock tokens had no ballot in any of them.</p>
+      </div>
+    </div>
+    <div class="scroll rv">
+      <table class="rights" style="margin-top:56px">
+        <thead><tr><th scope="col">Right</th><th scope="col">Shareholder</th><th scope="col">Stock token holder</th><th scope="col">On Floorvote</th></tr></thead>
+        <tbody>
+          <tr><td data-h="Right">Price exposure</td><td data-h="Shareholder">Yes</td><td data-h="Stock token holder">Yes, backed 1:1 by the share (<a href="https://robinhood.com/rhj/stocktokens/" rel="noopener">Robinhood FAQ</a>)</td><td data-h="On Floorvote">Not changed</td></tr>
+          <tr><td data-h="Right">Legal or beneficial rights in the share</td><td data-h="Shareholder">Yes</td><td class="no" data-h="Stock token holder">No, in Robinhood's own words</td><td data-h="On Floorvote">None created here</td></tr>
+          <tr><td data-h="Right">A vote at the company's meeting</td><td data-h="Shareholder">One vote per share at Costco (<a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000176/cost-20261209.htm" rel="noopener">Costco proxy</a>)</td><td class="no" data-h="Stock token holder">No ballot</td><td data-h="On Floorvote">A signed ballot, counted in public, non-binding</td></tr>
+          <tr><td data-h="Right">Dividends</td><td data-h="Shareholder">Paid out</td><td data-h="Stock token holder">Reinvested: the token's multiplier rises (<a href="https://robinhood.com/rhj/stocktokens/" rel="noopener">FAQ</a>)</td><td data-h="On Floorvote">Weight uses that multiplier</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="facts rv" id="facts">
+      <div><span class="lbl">Microsoft meeting, 8 Dec 2026</span><b>6,294,324,822</b><p>shares present or represented by proxy.</p><p class="src"><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm" rel="noopener">Microsoft 8-K, 9 Dec 2026</a></p></div>
+      <div><span class="lbl">MSFT tokens on Robinhood Chain</span><b id="f-msft">reading</b><p id="f-msft-n">shares-equivalent, with no ballot at that meeting.</p><p class="src" id="f-msft-s">totalSupplyUI() read live</p></div>
+      <div><span class="lbl">Ballots cast here so far</span><b id="f-ballots">reading</b><p>real ballots across all open motions. Demo ballots are kept apart.</p><p class="src"><a href="/status">Live status</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="count" aria-labelledby="count-h">
+  <div class="pin">
+  <canvas class="scene" id="scene2" aria-hidden="true"></canvas><div class="progress" id="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="steps wrap">
+    <h2 id="count-h" class="sr">How a ballot is counted</h2>
+    <div class="step" data-step="0"><div>
+      <img class="fallfig" src="/assets/story/hands-m.webp" width="760" height="214" alt="" loading="lazy" decoding="async">
+      <span class="lbl">01 / Sign</span><h3>Your wallet signs the card</h3>
+      <p>A ballot is an EIP-712 signature over five fields. Nothing is sent to the chain, so there is no gas and nothing to approve.</p>
+      <dl><dt>motion</dt><dd>msft-2026-chair-ceo</dd><dt>choice</dt><dd>1 = for, 2 = against, 3 = abstain</dd><dt>wallet</dt><dd>your address</dd><dt>chainId</dt><dd>4663</dd><dt>nonce</dt><dd>higher than your last ballot</dd></dl>
+    </div></div>
+    <div class="step" data-step="1"><div>
+      <img class="fallfig box" src="/assets/story/box-m.webp" width="640" height="609" alt="" loading="lazy" decoding="async">
+      <span class="lbl">02 / Box</span><h3>The box checks it at the slot</h3>
+      <p>The server recovers the signer, refuses a nonce that is not higher than the wallet's last one, and reads that the wallet holds the token now. A later ballot from the same wallet replaces the earlier one.</p>
+    </div></div>
+    <div class="step" data-step="2"><div>
+      <img class="fallfig fig-sq" src="/assets/story/beads-m.webp" width="600" height="575" alt="Ballots set as gold beads in the mosaic, counted at closing block 110 of the demo cycle" loading="lazy" decoding="async">
+      <span class="lbl">03 / Count</span><h3>One block for every wallet</h3>
+      <p>The closing block is the first block at or after the closing time. Every wallet's balance is read at that block and multiplied by the token's <code>uiMultiplier()</code>, as the token itself does in <code>balanceOfUI()</code>. Tokens moved to a second wallet are in one place at that block, so they count once. Contracts such as pools cannot sign, so they never count.</p>
+    </div></div>
+    <div class="step" data-step="3"><div>
+      <img class="fallfig fig-sheet" src="/assets/story/minutes-m.webp" width="600" height="804" alt="Demo minutes: for 2,100, against 2,625, abstain 4,200, turnout 14.52%, not carried, closing block 110, sealed in the corner" loading="lazy" decoding="async">
+      <span class="lbl">04 / Minutes</span><h3>Stamped minutes anyone can re-run</h3>
+      <p>Every ballot, its weight, the turnout as a share of token supply and a Merkle root of the ballots go into signed minutes. Download the JSON and check it in your browser or with the CLI.</p>
+    </div></div>
+  </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="mo-h">
+  <div class="wrap">
+    <div class="phead" style="border:0;padding:0;margin-bottom:28px">
+      <h2 id="mo-h" class="rv">On the floor now</h2>
+      <p class="small rv">Real ballot items from SEC filings of companies with a stock token on Robinhood Chain. The company's own result sits next to the holders' count.</p>
+    </div>
+    <div class="mhead lbl"><span>Token</span><span>Motion</span><span class="real">Company's vote</span><span class="st">Floor</span><span>Ballots</span></div>
+    <div class="ledger" id="motions"><p class="empty">Reading motions.</p></div>
+    <p style="margin-top:28px"><a class="btn ghost" href="/motions">All motions, and propose one</a></p>
+  </div>
+</section>
+
+<section class="sec dark ref" id="refusals" aria-labelledby="ref-h">
+  <div class="wrap">
+    <div class="phead" style="border-color:var(--pl)">
+      <h2 id="ref-h" class="rv">Four ways to cheat the count. Try them.</h2>
+      <p class="rv">Each button sends a real request to this server's rules, run on your own copy of the <b>demo ledger</b> with public test keys. Your copy lasts 15 minutes and is never mixed with real ballots.</p>
+    </div>
+    <div class="grid">
+      <div class="tryit"><span class="lbl">Refusal 01</span><h3>A wallet with no tokens</h3><p>Your browser makes a brand new key and signs a ballot with it.</p><button class="btn ghost" data-try="empty">Send it</button><p class="out" id="o-empty" aria-live="polite">Not run yet.</p></div>
+      <div class="tryit"><span class="lbl">Refusal 02</span><h3>A ballot edited after signing</h3><p>Test wallet Ada signs FOR. The page flips it to AGAINST before sending.</p><button class="btn ghost" data-try="edit">Send it</button><p class="out" id="o-edit" aria-live="polite">Not run yet.</p></div>
+      <div class="tryit"><span class="lbl">Refusal 03</span><h3>An old ballot sent again</h3><p>Ada's signed ballot goes in once, then the same bytes are sent a second time.</p><button class="btn ghost" data-try="replay">Send it twice</button><p class="out" id="o-replay" aria-live="polite">Not run yet.</p></div>
+      <div class="tryit"><span class="lbl">Refusal 04</span><h3>Tokens moved before closing</h3><p>Cleo votes, moves all 1,200 of her tokens to Eli, Eli votes, then the motion closes at block 110.</p><button class="btn ghost" data-try="move">Vote, move, close</button><p class="out" id="o-move" aria-live="polite">Not run yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec verify" id="verify" aria-labelledby="ver-h">
+  <div class="wrap grid">
+    <div>
+      <h2 id="ver-h" class="rv">Don't trust our count. Re-run it.</h2>
+      <p class="rv" style="margin-top:20px">The minutes carry every signed ballot. Your browser recovers each signer, recomputes each weight from balance and multiplier, adds the totals, rebuilds the Merkle root and checks the counter's signature. Nothing is sent back.</p>
+      <p class="rv"><button class="btn" id="v-demo">Verify the demo minutes</button></p>
+      <div class="drop rv" id="v-drop">Or drop a minutes file here, or <label class="tlink" style="cursor:pointer;text-decoration:underline">choose one<input type="file" id="v-file" accept="application/json,.json" class="sr"></label>.</div>
+    </div>
+    <div>
+      <p class="lbl" id="v-title">Checks</p>
+      <ul class="checks" id="v-checks"><li><span></span><span>Waiting</span><span class="d">Press verify or drop a file.</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec cli dark" aria-labelledby="cli-h">
+  <div class="wrap grid">
+    <div>
+      <h2 id="cli-h" class="rv">The same checks in a terminal</h2>
+      <p class="rv" style="margin-top:20px">The CLI ships in the repo. It verifies a minutes file offline and builds dry ballots that are never sent.</p>
+      <p class="mono rv" style="color:var(--pa3)">node bin/floorvote.mjs motions<br>node bin/floorvote.mjs verify minutes.json<br>node bin/floorvote.mjs ballot --dry ...</p>
+    </div>
+    <pre class="term rv" tabindex="0" aria-label="Captured CLI output"><span class="p">$</span> <span class="c">floorvote verify floorvote-minutes-demo-cycle.json --counter 0xD4E5...e154</span>
+DEMO minutes for demo-cycle: counted, closing block 110
+  ok    signatures             4 of 4 ballots signed by the wallet they name
+  ok    one ballot per wallet  4 wallets, each once
+  ok    weights                weight = floor(raw x 1050000000000000000 / 1e18)
+  ok    totals                 for 2100e18, against 2625e18, abstain 4200e18
+  ok    ballots root           0x381f0f4a...2ed445710
+  ok    counter signature      signed by 0xD4E58ce8...7e154
+
+  for 2,100  against 2,625  abstain 4,200  (shares-equivalent)
+
+VERIFIED
+
+<span class="p">$</span> <span class="c">floorvote ballot --dry --motion cost-2027-say-on-pay --choice against</span>
+{ "motion": "cost-2027-say-on-pay", "choice": 2,
+  "wallet": "0x1A88a4E5...d2f736", "nonce": "1766448000000",
+  "sig": "0xd8ee96a0...6c6f4bd41b" }
+# throwaway key: holds no tokens, the server would refuse it
+# dry run: nothing sent</pre>
+    <p class="fig" style="grid-column:2">Output captured from a local run on 22 Dec 2026 (UTC), shortened with "...". The counter address differs per install; /status shows this server's.</p>
+  </div>
+</section>
+
+<section class="sec faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h" class="rv">Plain answers</h2>
+    <div class="grid">
+      <div><h3>Does this vote reach Microsoft, Tesla or any company?</h3><p>No. Results are non-binding, a public record kept by token holders, and are not sent to the company. They are not proxy votes.</p></div>
+      <div><h3>What does my wallet sign?</h3><p>A typed message with the motion, your choice, your address, chain 4663 and a nonce. It is a signature request, never a transaction or a token approval, so it costs nothing.</p></div>
+      <div><h3>Can one person vote with two wallets?</h3><p>Yes, and it does not help: each token counts once, in the wallet that holds it at the closing block. A wallet that holds more tokens still counts more. That is the rule, and we say it plainly.</p></div>
+      <div><h3>What if the closing balances cannot be read?</h3><p>Public nodes keep only recent state, so the count reads every balance as soon as the closing block lands and retries over two RPCs. If that still fails the motion is marked "not counted". Nothing is estimated.</p></div>
+      <div><h3>Who chooses the motions?</h3><p>Five come from SEC filings, each linked. Any wallet that holds a stock token can propose one for that token; it stays hidden until an admin approves it. There is one admin today.</p></div>
+      <div><h3>Is there a Floorvote token?</h3><p>Not yet. Its role is planned and not decided. Ballots here are weighted by stock tokens only.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight sources rule" aria-labelledby="src-h">
+  <div class="wrap">
+    <h2 id="src-h" style="font-size:2rem;margin-bottom:22px">Sources, each opened while building this page</h2>
+    <ol>
+      <li><span>Robinhood, <a href="https://robinhood.com/rhj/stocktokens/" rel="noopener">Invest with Stock Tokens</a>: tokens give economic exposure but no legal or beneficial rights; dividends raise the multiplier.</span></li>
+      <li><span>Robinhood Chain docs, <a href="https://docs.robinhood.com/chain/stock-tokens/" rel="noopener">Stock Tokens</a>: the onchain multiplier, <code>uiMultiplier()</code>, ERC-8056.</span></li>
+      <li><span>Microsoft, <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm" rel="noopener">8-K of 9 Dec 2026</a> (results) and <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm" rel="noopener">proxy of 21 Oct 2026</a>.</span></li>
+      <li><span>Tesla, <a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm" rel="noopener">8-K of 3 Dec 2026</a> and <a href="https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm" rel="noopener">proxy of 19 Oct 2026</a>.</span></li>
+      <li><span>Costco, <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000176/cost-20261209.htm" rel="noopener">proxy of 9 Dec 2026</a> for the meeting on 21 Jan 2027.</span></li>
+      <li><span>Alphabet, <a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm" rel="noopener">8-K of 11 Jun 2026</a>; NVIDIA, <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/nvda-20260624.htm" rel="noopener">8-K of 30 Jun 2026</a>.</span></li>
+      <li><span>Token supply and multipliers: read live from each token contract on Robinhood Chain; see <a href="/status">status</a>.</span></li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<!--meta {"title":"Verify minutes - Floorvote","desc":"Re-check a Floorvote minutes file in your browser: signatures, weights, totals, Merkle root and the counter's signature.","path":"/verify","js":"verify"}-->
+<section class="page verify"><div class="wrap">
+  <div class="phead">
+    <div><span class="lbl">Verify</span><h1 style="margin-top:12px">Re-run the count</h1></div>
+    <p class="small">Everything happens in this tab. The file is not uploaded anywhere.</p>
+  </div>
+  <div class="grid">
+    <div>
+      <ol class="small" style="padding-left:18px">
+        <li>Recover the signer of each ballot from its EIP-712 signature and compare it with the wallet it names.</li>
+        <li>Recompute each weight as floor(balance x multiplier / 1e18), the token's own balanceOfUI rule.</li>
+        <li>Add the weights into for, against and abstain.</li>
+        <li>Rebuild the Merkle root over all ballots.</li>
+        <li>Check the counter's signature over the minutes text, and that it is this server's counter.</li>
+      </ol>
+      <p class="small">What the browser cannot check alone: that the balances are the real ones at the closing block. Public nodes keep only recent state; with an archive node you can read <code>balanceOf</code> at that block and compare.</p>
+      <div class="f" style="margin-top:22px"><label class="lbl" for="mid">Load by motion id</label><div style="display:flex;gap:8px"><input type="text" id="mid" value="demo-cycle"><button class="btn" id="load">Verify</button></div></div>
+      <div class="drop" id="v-drop">Or drop a minutes file here, or <label class="tlink" style="cursor:pointer;text-decoration:underline">choose one<input type="file" id="v-file" accept="application/json,.json" class="sr"></label>.</div>
+    </div>
+    <div><p class="lbl" id="v-title">Checks</p><ul class="checks" id="v-checks"><li><span></span><span>Waiting</span><span class="d">Load minutes to start.</span></li></ul><div class="scroll" style="margin-top:28px"><table class="ballots"><thead><tr><th>Wallet</th><th>Choice</th><th>Weight</th><th>Signature</th><th>Weight check</th></tr></thead><tbody id="v-rows"></tbody></table></div></div>
+  </div>
+</div></section>

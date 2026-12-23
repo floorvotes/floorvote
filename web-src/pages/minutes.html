@@ -1,0 +1,21 @@
+<!--meta {"title":"Minutes - Floorvote","desc":"Signed minutes of a holder motion: result, turnout, closing block, every ballot and a Merkle root, checkable in your browser.","path":"/minutes","js":"minutes"}-->
+<section class="page"><div class="wrap">
+  <div class="phead">
+    <div><p class="lbl" id="n-kind">Minutes</p><h1 id="n-title" style="margin-top:12px">Reading the minutes</h1></div>
+    <div><p id="n-stamp"></p><p class="small">Non-binding. A public record kept by token holders. Not sent to the company.</p></div>
+  </div>
+  <div class="two">
+    <div>
+      <div class="bars" id="n-bars"></div>
+      <dl class="kv" id="n-kv" style="margin-top:28px"></dl>
+      <h2 style="font-size:1.8rem;margin:44px 0 12px">Every ballot</h2>
+      <div class="scroll"><table class="ballots"><thead><tr><th>Wallet</th><th>Choice</th><th>Nonce</th><th>Balance at closing</th><th>Weight</th><th>Note</th></tr></thead><tbody id="n-rows"></tbody></table></div>
+    </div>
+    <aside class="panel">
+      <h2>Check it yourself</h2>
+      <p class="small">Your browser re-checks every signature, every weight, the totals, the Merkle root and the counter's signature from this file alone.</p>
+      <p style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="n-verify">Verify in this browser</button><a class="btn ghost" id="n-dl" href="#">Download JSON</a></p>
+      <ul class="checks" id="n-checks"></ul>
+    </aside>
+  </div>
+</div></section>

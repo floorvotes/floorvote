@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#0b1430">
+<meta property="og:title" content="{{title}}"><meta property="og:description" content="{{desc}}"><meta property="og:type" content="website"><meta property="og:url" content="https://{{domain}}{{path}}"><meta property="og:image" content="https://{{domain}}/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://{{domain}}{{path}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='%230b1430'/%3E%3Cpath transform='translate(20 20)' fill='%23fff' d='M4 0L30 20H70L96 0V100H46V74H68V60H46V50H76V36H30V100H4Z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="preload" href="/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{css}}</style>
+</head>
+<body class="p-{{page}}">
+<a class="skip" href="#main">Skip to content</a>
+<!--LINKS-->
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="/" aria-label="Floorvote home"><svg viewBox="4 0 92 100" aria-hidden="true"><path fill="currentColor" d="M4 0L30 20H70L96 0V100H46V74H68V60H46V50H76V36H30V100H4Z"/></svg><span>Floorvote</span></a>
+    <nav aria-label="Main"><a href="/motions">Motions</a><a href="/verify">Verify</a><a href="/docs">How it counts</a><a href="/status">Status</a></nav>
+    <p class="chip mono" id="block" aria-live="off"><i aria-hidden="true"></i><span>Reading the chain</span></p>
+  </div>
+</header>
+<main id="main">{{main}}</main>
+<footer class="foot">
+  <div class="band" aria-hidden="true"><div class="mark" data-w="Floorvote"></div></div>
+  <div class="wrap">
+    <div class="cols">
+      <p>A holder meeting for stock tokens. Ballots are signatures, so nobody pays gas and nothing is sent to a chain. Results are non-binding, a public record, and are not sent to the company.</p>
+      <p>Stock tokens give economic exposure but, in Robinhood's words, no legal or beneficial rights in the shares. Nothing here is run by, endorsed by or sent to Robinhood or any listed company. The code is not audited.</p>
+      <ul><li><a href="/docs">Rules in full</a></li><li><a href="/status">Live status</a></li><li><a href="/docs#sources">Sources</a></li><!--SOCIAL--></ul>
+    </div>
+  </div>
+</footer>
+<div class="sr" role="status" aria-live="polite" id="say"></div>
+<script type="module" src="/js/page-{{page}}.js"></script>
+</body>
+</html>

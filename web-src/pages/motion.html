@@ -1,0 +1,30 @@
+<!--meta {"title":"Motion - Floorvote","desc":"One motion: the company's own result, the holders' signed ballots and the count at the closing block.","path":"/motion","js":"motion"}-->
+<section class="page"><div class="wrap">
+  <div class="phead">
+    <div><p class="lbl" id="m-kind">Motion</p><h1 id="m-title" style="margin-top:12px">Reading the motion</h1></div>
+    <div><p id="m-stamp"></p><p class="small" id="m-close"></p></div>
+  </div>
+  <div class="two">
+    <div>
+      <p id="m-text" style="font-size:1.15rem"></p>
+      <h2 style="font-size:1.8rem;margin:40px 0 12px">The company's own vote</h2>
+      <p id="m-real" class="small"></p>
+      <ul id="m-src" class="small"></ul>
+      <h2 style="font-size:1.8rem;margin:40px 0 12px" id="m-tally-h">Holders' count</h2>
+      <p class="small" id="m-tally-note"></p>
+      <div class="bars" id="m-bars"></div>
+      <h2 style="font-size:1.8rem;margin:40px 0 12px">Ballots</h2>
+      <div class="scroll"><table class="ballots"><thead><tr><th>Wallet</th><th>Choice</th><th>Nonce</th><th>Received</th></tr></thead><tbody id="m-ballots"></tbody></table></div>
+    </div>
+    <aside class="panel" id="cast">
+      <h2>Cast a ballot</h2>
+      <p class="small">Your wallet signs the choice. It is a signature request, not a transaction: no gas, no approval. A later ballot with a higher nonce replaces your earlier one.</p>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="lbl">Your choice</legend>
+        <div class="choices"><label><input type="radio" name="c" value="for">For</label><label><input type="radio" name="c" value="against">Against</label><label><input type="radio" name="c" value="abstain">Abstain</label></div>
+      </fieldset>
+      <button class="btn" id="go" type="button">Connect wallet and sign</button>
+      <p class="err" id="err" hidden></p><p class="ok-msg" id="ok" hidden></p>
+      <dl class="kv small" style="margin-top:20px" id="m-kv"></dl>
+    </aside>
+  </div>
+</div></section>

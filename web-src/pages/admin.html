@@ -1,0 +1,24 @@
+<!--meta {"title":"Admin - Floorvote","desc":"Admin: contract address strip and holder motion review.","path":"/admin","js":"admin"}-->
+<section class="page"><div class="wrap">
+  <div class="phead"><div><span class="lbl">Admin</span><h1 style="margin-top:12px">Desk</h1></div><p class="small">Every action needs the password. Five wrong tries lock this address for 15 minutes.</p></div>
+  <div class="two">
+    <form class="panel" id="links" novalidate>
+      <h2>Top strip</h2>
+      <p class="small">Saved to data/links.json and shown on every page without a rebuild. The ticker, CA and buy link appear only once brand.json has launched: true.</p>
+      <div class="f"><label class="l" for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div>
+      <div class="f"><label class="l" for="ca">Contract address</label><input type="text" id="ca" placeholder="0x..." spellcheck="false"></div>
+      <div class="f"><label class="l" for="x">X handle</label><input type="text" id="x" placeholder="@name"></div>
+      <div class="f"><label class="l" for="gh">GitHub repo</label><input type="text" id="gh" placeholder="https://github.com/name/repo"></div>
+      <div class="f"><label class="l" for="chart">Chart link</label><input type="text" id="chart" placeholder="https://..."></div>
+      <button class="btn" type="submit">Save</button>
+      <p class="err" id="l-err" hidden></p><p class="ok-msg" id="l-ok" hidden></p>
+    </form>
+    <div class="panel">
+      <h2>Holder motions</h2>
+      <p class="small">Pending motions are hidden from the public until approved. Approving sets the closing time.</p>
+      <button class="btn ghost" id="load">Load pending</button>
+      <div id="pending" style="margin-top:16px"></div>
+      <p class="err" id="p-err" hidden></p>
+    </div>
+  </div>
+</div></section>

@@ -1,0 +1,27 @@
+<!--meta {"title":"Motions - Floorvote","desc":"Real ballot items from SEC filings, counted among stock token holders at one closing block. Propose a motion for a token you hold.","path":"/motions","js":"motions"}-->
+<section class="page"><div class="wrap">
+  <div class="phead">
+    <div><span class="lbl">The floor</span><h1 style="margin-top:12px">Motions</h1></div>
+    <p class="small">Five come from company filings, each linked to SEC EDGAR. Holder motions appear after an admin approves them. Counts are non-binding and never sent to a company.</p>
+  </div>
+  <h2 class="sr">Open and closed motions</h2>
+  <div class="mhead lbl"><span>Token</span><span>Motion</span><span class="real">Company's vote</span><span class="st">Floor</span><span>Ballots</span></div>
+  <div class="ledger" id="real"><p class="empty">Reading motions.</p></div>
+  <h2 style="font-size:1.8rem;margin:56px 0 14px">Demo, kept apart</h2>
+  <div class="ledger" id="demo"></div>
+
+  <div class="two" style="margin-top:88px" id="propose">
+    <div>
+      <h2>Propose a motion</h2>
+      <p style="margin-top:16px">Any wallet that holds a stock token can propose one motion per day for that token. Your wallet signs the exact text. It stays hidden until an admin approves it and sets a closing time.</p>
+      <ul class="small"><li>Plain text only, title up to 90 characters, text up to 600.</li><li>Neutral wording: say what the motion asks, not why you like it.</li><li>The server checks your balance of that token when you send.</li></ul>
+    </div>
+    <form class="panel" id="pform" novalidate>
+      <div class="f"><label class="l" for="p-token">Token</label><select id="p-token" required></select></div>
+      <div class="f"><label class="l" for="p-title">Title</label><input type="text" id="p-title" maxlength="90" required><span class="count" id="c-title">0 / 90</span></div>
+      <div class="f"><label class="l" for="p-text">Text</label><textarea id="p-text" maxlength="600" required></textarea><span class="count" id="c-text">0 / 600</span></div>
+      <button class="btn" type="submit" id="p-go">Connect wallet and sign</button>
+      <p class="err" id="p-err" hidden></p><p class="ok-msg" id="p-ok" hidden></p>
+    </form>
+  </div>
+</div></section>

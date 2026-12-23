@@ -1,0 +1,63 @@
+<!--meta {"title":"How it counts - Floorvote","desc":"The rules: EIP-712 ballots, replacement by nonce, one closing block, the stock token multiplier, signed minutes, API and CLI.","path":"/docs","js":"docs"}-->
+<section class="page docs"><div class="wrap">
+  <div class="phead"><div><span class="lbl">Rules in full</span><h1 style="margin-top:12px">How it counts</h1></div><p class="small">Non-binding. A public record kept by token holders. Not sent to any company. Not audited.</p></div>
+  <div class="grid">
+    <nav class="toc" aria-label="On this page"><a href="#ballot">The ballot</a><a href="#intake">Taking a ballot</a><a href="#close">The closing block</a><a href="#weight">Weight and the multiplier</a><a href="#minutes">Minutes</a><a href="#motions">Motions</a><a href="#demo">Demo data</a><a href="#api">API</a><a href="#cli">CLI</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav>
+    <div>
+      <h2 id="ballot" style="margin-top:0">The ballot</h2>
+      <p>A ballot is an EIP-712 typed signature. Your wallet shows every field before you sign. There is no transaction and no gas.</p>
+<pre>domain  { name: "Floorvote", version: "1", chainId: 4663 }
+Ballot  { motion: string, choice: uint8, wallet: address, chainId: uint256, nonce: uint256 }
+choice  1 = for, 2 = against, 3 = abstain</pre>
+      <h2 id="intake">Taking a ballot</h2>
+      <ol>
+        <li>The motion must exist, be approved and be open: received before its closing time.</li>
+        <li>The signature must recover to the wallet named in the ballot. Change any field after signing and it fails.</li>
+        <li>The nonce must be higher than this wallet's last accepted ballot on this motion. The same ballot sent again, or an older one, is refused.</li>
+        <li>The wallet must hold the token at the latest block, and must not be a contract. An EOA with EIP-7702 delegated code still signs with its own key, so it is allowed.</li>
+        <li>A wallet has one ballot per motion. A later ballot with a higher nonce replaces the earlier one.</li>
+      </ol>
+      <p>Accepted ballots are appended to <code>data/ballots.jsonl</code>, one JSON line each, flushed to disk before the reply. On start, a line cut short by a crash is dropped and counted on the status page; every earlier line is kept.</p>
+      <h2 id="close">The closing block</h2>
+      <p>Each motion has a closing time in UTC. Its closing block is the first Robinhood Chain block whose timestamp is at or after that time, found by binary search over block headers. Every wallet is weighed at that one block, so tokens moved to a second wallet before closing count once, in whichever wallet holds them then. Transfers after the closing block change nothing.</p>
+      <p>Public Robinhood Chain RPCs do not serve archive state; in our test the official RPC served state about 3,000 blocks back (around 5 minutes at about 0.11 s per block) and publicnode between 50 and 500. So the watcher checks every 15 seconds and reads all balances pinned to the closing block as soon as it lands, retrying four times over two RPCs. If it still fails, the minutes say "not counted" with the reason. Nothing is estimated.</p>
+      <h2 id="weight">Weight and the multiplier</h2>
+      <p>Robinhood stock tokens reinvest dividends and apply splits through an onchain multiplier, <code>uiMultiplier()</code> (ERC-8056), while the raw balance stays the same. Floorvote weighs a ballot in shares-equivalent:</p>
+<pre>weight = floor(balanceOf(wallet) x uiMultiplier() / 1e18)     both read at the closing block</pre>
+      <p>This is the same number the token returns from <code>balanceOfUI()</code>; the counter reads both and notes any difference. Checked on 22 Dec 2026 (UTC) with COST: totalSupply x uiMultiplier / 1e18 equals totalSupplyUI exactly. Turnout is the counted weight divided by <code>totalSupplyUI()</code> at the same block. Contracts, such as liquidity pools, hold tokens but cannot sign, so they are never in the count.</p>
+      <h2 id="minutes">Minutes</h2>
+      <p>When a motion closes the counter writes minutes: the motion, token, closing block and hash, multiplier, supply, totals, turnout, every ballot with its raw balance, weight and note, and a Merkle root. The root is built from sorted leaves <code>keccak256(wallet, choice, nonce, raw, weight, keccak256(signature))</code> hashed in sorted pairs. The counter signs a short statement of motion, block, totals and root (EIP-191). <a href="/verify">Verify</a> and the CLI re-check all of it from the file alone.</p>
+      <h2 id="motions">Motions</h2>
+      <p>Seed motions are ballot items from SEC filings of companies whose shares have a stock token on Robinhood Chain, worded neutrally, each with its filing link and the company's own result. Any wallet holding a stock token can propose a motion for that token: plain text, title up to 90 characters, text up to 600, one per wallet per day and five per network address per hour. It is signed like a ballot, hidden until an admin approves it, and shown as text, never as HTML.</p>
+      <h2 id="demo">Demo data</h2>
+      <p>The motion <code>demo-cycle</code> runs on a local test ledger with five public development keys (the well-known Anvil keys) and one pool contract, so a closed motion exists before any real one closes. It has its own log file and never mixes with real counts. The refusals on the home page run on a private copy of that ledger that lasts 15 minutes in memory.</p>
+      <h2 id="api">API</h2>
+<pre>GET  /api/motions                 real and demo motions, kept apart
+GET  /api/motion/:id              motion, ballots, provisional totals while open
+POST /api/ballot                  { motion, choice, wallet, nonce, sig }
+GET  /api/minutes/:id[.json]      signed minutes (.json downloads)
+POST /api/proposals               { token, title, text, wallet, nonce, sig }
+GET  /api/token/:symbol           totalSupplyUI and uiMultiplier at the latest block
+GET  /api/status                  chain head, watcher, log, counter address
+POST /api/sandbox/ballot|transfer|close   demo ledger only</pre>
+      <h2 id="cli">CLI</h2>
+<pre>node bin/floorvote.mjs motions [--api http://127.0.0.1:5710]
+node bin/floorvote.mjs verify minutes.json [--counter 0x...]
+node bin/floorvote.mjs ballot --dry --motion ID --choice for|against|abstain [--nonce N]</pre>
+      <p>Unpublished. <code>ballot --dry</code> signs with <code>FLOORVOTE_KEY</code> or a throwaway key and prints the ballot; it never sends it.</p>
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>Non-binding. Not a proxy vote. Not sent to the company. Stock token holders have no legal or beneficial rights in the shares, and this does not change that.</li>
+        <li>One server, one counter key, one admin. The append-only log, the signed minutes and the Merkle root make tampering visible; they do not make it impossible.</li>
+        <li>The browser can check signatures, arithmetic and the root, but not on its own that each balance is the real one at the closing block. An archive node can.</li>
+        <li>Two wallets do not double a vote, but a wallet with more tokens counts more. That is the rule.</li>
+        <li>The code is not audited.</li>
+      </ul>
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li><a href="https://robinhood.com/rhj/stocktokens/" rel="noopener">Robinhood, Invest with Stock Tokens</a> and <a href="https://docs.robinhood.com/chain/stock-tokens/" rel="noopener">Robinhood Chain docs, Stock Tokens</a>.</li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm" rel="noopener">Microsoft 8-K, 9 Dec 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm" rel="noopener">Tesla 8-K, 3 Dec 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000176/cost-20261209.htm" rel="noopener">Costco proxy, 9 Dec 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm" rel="noopener">Alphabet 8-K, 11 Jun 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/nvda-20260624.htm" rel="noopener">NVIDIA 8-K, 30 Jun 2026</a>.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>

@@ -1,0 +1,25 @@
+<!--meta {"title":"Status - Floorvote","desc":"Live status of the Floorvote counter: chain head, RPCs, motions, the closing watcher and the ballot log.","path":"/status","js":"status"}-->
+<section class="page"><div class="wrap">
+  <div class="phead">
+    <div><span class="lbl">Status</span><h1 style="margin-top:12px">What the counter sees</h1></div>
+    <p class="small" id="s-time">Reading.</p>
+  </div>
+  <div class="two">
+    <div>
+      <dl class="kv" id="s-kv"></dl>
+      <h2 style="font-size:1.8rem;margin:44px 0 12px">Motions</h2>
+      <div class="scroll"><table class="ballots"><thead><tr><th>Motion</th><th>Token</th><th>State</th><th>Ballots</th><th>Closes</th></tr></thead><tbody id="s-motions"></tbody></table></div>
+      <h2 style="font-size:1.8rem;margin:44px 0 12px">Token supply right now</h2>
+      <div class="scroll"><table class="ballots"><thead><tr><th>Token</th><th>totalSupplyUI</th><th>uiMultiplier</th><th>Block</th></tr></thead><tbody id="s-tokens"></tbody></table></div>
+    </div>
+    <aside class="panel">
+      <h2>Limits, said plainly</h2>
+      <ul class="small" style="padding-left:18px">
+        <li>No archive node. Balances are read at the closing block as soon as it lands, retried over two RPCs; if that fails the motion shows "not counted".</li>
+        <li>One server and one admin. The append-only log and the signed minutes let anyone see if a ballot was dropped.</li>
+        <li>Results are non-binding and are not sent to any company.</li>
+        <li>The code is not audited.</li>
+      </ul>
+    </aside>
+  </div>
+</div></section>

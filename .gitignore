@@ -1,0 +1,9 @@
+node_modules/
+web/
+data/
+work/
+shots/
+ADMIN-PASSWORD.txt
+*.log
+.env
+.env.*

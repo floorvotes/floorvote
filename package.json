@@ -1,0 +1,31 @@
+{
+  "name": "floorvote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Holder meetings for stock tokens: signed ballots, weights counted at one closing block, minutes you can verify in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "floorvote": "bin/floorvote.mjs"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/unit.test.mjs test/server.test.mjs test/cli.test.mjs test/links.test.mjs",
+    "test:fork": "node --test test/fork.test.mjs",
+    "admin-password": "node scripts/admin-password.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "esbuild": "^0.24.2",
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.187.0"
+  }
+}
